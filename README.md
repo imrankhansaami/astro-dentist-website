@@ -4,6 +4,10 @@ A premium multi-page dentist website built with [Astro](https://astro.build) for
 clinic in Dhaka, Bangladesh. All content is fictional placeholder content — swap in real
 details before going live.
 
+**Live demo:** https://imrankhansaami.github.io/astro-dentist-website/
+
+Deploys automatically to GitHub Pages on every push to `main` (`.github/workflows/deploy.yml`).
+
 ## Features
 
 - **Bilingual (EN / বাংলা)** — instant language toggle in the header, choice remembered in `localStorage`
