@@ -2,6 +2,7 @@
 import Icon from './Icon.astro';
 import { SITE } from '../data/site.js';
 import { translations } from '../i18n/dictionary.js';
+import { withBase } from '../utils/paths.js';
 const t = translations.en;
 ---
 
@@ -22,11 +23,11 @@ const t = translations.en;
       <div>
         <h4 data-i18n="footer.links">{t['footer.links']}</h4>
         <ul>
-          <li><a href="/" data-i18n="nav.home">{t['nav.home']}</a></li>
-          <li><a href="/about/" data-i18n="nav.about">{t['nav.about']}</a></li>
-          <li><a href="/services/" data-i18n="nav.services">{t['nav.services']}</a></li>
-          <li><a href="/gallery/" data-i18n="nav.gallery">{t['nav.gallery']}</a></li>
-          <li><a href="/contact/" data-i18n="nav.contact">{t['nav.contact']}</a></li>
+          <li><a href={withBase('/')} data-i18n="nav.home">{t['nav.home']}</a></li>
+          <li><a href={withBase('/about/')} data-i18n="nav.about">{t['nav.about']}</a></li>
+          <li><a href={withBase('/services/')} data-i18n="nav.services">{t['nav.services']}</a></li>
+          <li><a href={withBase('/gallery/')} data-i18n="nav.gallery">{t['nav.gallery']}</a></li>
+          <li><a href={withBase('/contact/')} data-i18n="nav.contact">{t['nav.contact']}</a></li>
         </ul>
       </div>
 

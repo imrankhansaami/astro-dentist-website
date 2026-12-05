@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import { translations } from '../i18n/dictionary.js';
+import { withBase } from '../utils/paths.js';
 const t = translations.en;
 ---
 
@@ -14,7 +15,7 @@ const t = translations.en;
   <section class="section">
     <div class="container split">
       <div class="split-img reveal">
-        <img src="/images/about.jpg" alt="Dentist consulting a patient at Smile Avenue" loading="lazy" />
+        <img src={withBase('/images/about.jpg')} alt="Dentist consulting a patient at Smile Avenue" loading="lazy" />
       </div>
       <div>
         <h2 class="title" data-i18n="about.title">{t['about.title']}</h2>
@@ -28,7 +29,7 @@ const t = translations.en;
     <div class="container">
       <div class="grid-2">
         <article class="card doctor-card reveal">
-          <img src="/images/doctor1.jpg" alt={t['about.doctor1.name']} loading="lazy" />
+          <img src={withBase('/images/doctor1.jpg')} alt={t['about.doctor1.name']} loading="lazy" />
           <div class="body">
             <h3 data-i18n="about.doctor1.name">{t['about.doctor1.name']}</h3>
             <p class="role" data-i18n="about.doctor1.role">{t['about.doctor1.role']}</p>
@@ -36,7 +37,7 @@ const t = translations.en;
           </div>
         </article>
         <article class="card doctor-card reveal">
-          <img src="/images/doctor2.jpg" alt={t['about.doctor2.name']} loading="lazy" />
+          <img src={withBase('/images/doctor2.jpg')} alt={t['about.doctor2.name']} loading="lazy" />
           <div class="body">
             <h3 data-i18n="about.doctor2.name">{t['about.doctor2.name']}</h3>
             <p class="role" data-i18n="about.doctor2.role">{t['about.doctor2.role']}</p>

@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import { translations } from '../i18n/dictionary.js';
+import { withBase } from '../utils/paths.js';
 const t = translations.en;
 const shots = [1, 2, 3, 4, 5, 6];
 ---
@@ -18,7 +19,7 @@ const shots = [1, 2, 3, 4, 5, 6];
         {
           shots.map((i) => (
             <figure class="reveal">
-              <img src={`/images/g${i}.jpg`} alt={t[`gal.c${i}`]} loading="lazy" />
+              <img src={withBase(`/images/g${i}.jpg`)} alt={t[`gal.c${i}`]} loading="lazy" />
               <figcaption data-i18n={`gal.c${i}`}>{t[`gal.c${i}`]}</figcaption>
             </figure>
           ))

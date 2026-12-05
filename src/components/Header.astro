@@ -2,8 +2,8 @@
 import Icon from './Icon.astro';
 import { SITE } from '../data/site.js';
 import { translations } from '../i18n/dictionary.js';
+import { withBase } from '../utils/paths.js';
 const t = translations.en;
-const path = Astro.url.pathname;
 
 const links = [
   { href: '/', key: 'nav.home' },
@@ -12,12 +12,19 @@ const links = [
   { href: '/gallery/', key: 'nav.gallery' },
   { href: '/contact/', key: 'nav.contact' },
 ];
-const isActive = (href) => (href === '/' ? path === '/' : path.startsWith(href));
+
+// Base-aware current path (works in dev and in the GitHub Pages build)
+const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '');
+let current = Astro.url.pathname;
+if (BASE && current.startsWith(BASE)) current = current.slice(BASE.length) || '/';
+current = ('/' + current.replace(/^\/+/, '')).replace(/index\.html$/, '');
+if (!current.endsWith('/')) current += '/';
+const isActive = (href) => current === href || (href !== '/' && current.startsWith(href));
 ---
 
 <header class="site-header" id="site-header">
   <div class="container nav">
-    <a href="/" class="brand" aria-label={SITE.name}>
+    <a href={withBase('/')} class="brand" aria-label={SITE.name}>
       <span class="brand-mark"><Icon name="tooth" size={22} /></span>
       <span class="brand-text">
         <span class="brand-name">{SITE.brand}</span>
@@ -28,7 +35,7 @@ const isActive = (href) => (href === '/' ? path === '/' : path.startsWith(href))
     <nav class="nav-links" id="site-nav" aria-label="Main navigation">
       {
         links.map((l) => (
-          <a href={l.href} class:list={[{ active: isActive(l.href) }]} data-i18n={l.key}>
+          <a href={withBase(l.href)} class:list={[{ active: isActive(l.href) }]} data-i18n={l.key}>
             {t[l.key]}
           </a>
         ))
