@@ -1,0 +1,65 @@
+---
+import Icon from './Icon.astro';
+import { SITE } from '../data/site.js';
+import { translations } from '../i18n/dictionary.js';
+const t = translations.en;
+const path = Astro.url.pathname;
+
+const links = [
+  { href: '/', key: 'nav.home' },
+  { href: '/about/', key: 'nav.about' },
+  { href: '/services/', key: 'nav.services' },
+  { href: '/gallery/', key: 'nav.gallery' },
+  { href: '/contact/', key: 'nav.contact' },
+];
+const isActive = (href) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header class="site-header" id="site-header">
+  <div class="container nav">
+    <a href="/" class="brand" aria-label={SITE.name}>
+      <span class="brand-mark"><Icon name="tooth" size={22} /></span>
+      <span class="brand-text">
+        <span class="brand-name">{SITE.brand}</span>
+        <span class="brand-sub">{SITE.brandSub}</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" id="site-nav" aria-label="Main navigation">
+      {
+        links.map((l) => (
+          <a href={l.href} class:list={[{ active: isActive(l.href) }]} data-i18n={l.key}>
+            {t[l.key]}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="nav-cta">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang-btn="en" class="active">EN</button>
+        <button type="button" data-lang-btn="bn">বাংলা</button>
+      </div>
+      <a href="/contact/" class="btn btn-gold btn-sm nav-book" data-i18n="nav.book">{t['nav.book']}</a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header');
+  const toggle = document.getElementById('nav-toggle');
+  const nav = document.getElementById('site-nav');
+
+  const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 12);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  toggle?.addEventListener('click', () => {
+    const open = nav?.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(Boolean(open)));
+  });
+  nav?.addEventListener('click', (e) => {
+    if (e.target instanceof Element && e.target.closest('a')) nav.classList.remove('open');
+  });
+</script>

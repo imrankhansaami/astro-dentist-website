@@ -1,0 +1,29 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import { translations } from '../i18n/dictionary.js';
+const t = translations.en;
+const shots = [1, 2, 3, 4, 5, 6];
+---
+
+<Layout
+  title="Gallery — Smile Avenue Dental Care"
+  description="Take a look inside Smile Avenue Dental Care — a calm, hygienic and premium dental studio in Dhanmondi, Dhaka."
+>
+  <PageHero eyebrow="gal.eyebrow" title="gal.title" subtitle="gal.subtitle" />
+
+  <section class="section">
+    <div class="container">
+      <div class="gallery-grid">
+        {
+          shots.map((i) => (
+            <figure class="reveal">
+              <img src={`/images/g${i}.jpg`} alt={t[`gal.c${i}`]} loading="lazy" />
+              <figcaption data-i18n={`gal.c${i}`}>{t[`gal.c${i}`]}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,26 @@
+---
+import { translations } from '../i18n/dictionary.js';
+const { rows } = Astro.props;
+const t = translations.en;
+---
+
+<div class="table-wrap reveal">
+  <table class="price-table">
+    <thead>
+      <tr>
+        <th data-i18n="price.th.service">{t['price.th.service']}</th>
+        <th class="num" data-i18n="price.th.price">{t['price.th.price']}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((i) => (
+          <tr>
+            <td data-i18n={`price.r${i}.name`}>{t[`price.r${i}.name`]}</td>
+            <td class="num" data-i18n={`price.r${i}.price`}>{t[`price.r${i}.price`]}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

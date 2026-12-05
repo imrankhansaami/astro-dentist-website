@@ -1,0 +1,132 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import Testimonials from '../components/Testimonials.astro';
+import PricingTable from '../components/PricingTable.astro';
+import { translations } from '../i18n/dictionary.js';
+const t = translations.en;
+
+const serviceIcons = ['tooth', 'sparkle', 'activity', 'star', 'grid', 'implant'];
+const whyIcons = ['zap', 'heart', 'shield', 'tag'];
+---
+
+<Layout
+  title="Smile Avenue Dental Care — Premium Dentist in Dhanmondi, Dhaka"
+  description="Premium dental studio in Dhanmondi, Dhaka. Implants, braces, root canal, whitening and more — world-class treatment with transparent pricing."
+>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="/images/hero.jpg" alt="Smile Avenue dental clinic interior" fetchpriority="high" />
+    </div>
+    <div class="container hero-content">
+      <p class="eyebrow" data-i18n="hero.eyebrow">{t['hero.eyebrow']}</p>
+      <h1 data-i18n="hero.title" set:html={t['hero.title']} />
+      <p class="lead" data-i18n="hero.subtitle">{t['hero.subtitle']}</p>
+      <div class="hero-actions">
+        <a href="/contact/" class="btn btn-gold" data-i18n="hero.cta1">{t['hero.cta1']}</a>
+        <a href="/services/" class="btn btn-outline" data-i18n="hero.cta2">{t['hero.cta2']}</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>15+</b><span data-i18n="hero.stat1">{t['hero.stat1']}</span></div>
+        <div class="stat"><b>10,000+</b><span data-i18n="hero.stat2">{t['hero.stat2']}</span></div>
+        <div class="stat"><b>4.9★</b><span data-i18n="hero.stat3">{t['hero.stat3']}</span></div>
+        <div class="stat"><b>9+</b><span data-i18n="hero.stat4">{t['hero.stat4']}</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services preview -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow" data-i18n="services.eyebrow">{t['services.eyebrow']}</p>
+        <h2 class="title" data-i18n="services.title">{t['services.title']}</h2>
+        <p class="lead" data-i18n="services.subtitle">{t['services.subtitle']}</p>
+      </div>
+      <div class="grid-3">
+        {
+          serviceIcons.map((icon, idx) => {
+            const n = idx + 1;
+            return (
+              <article class="card reveal">
+                <span class="icon"><Icon name={icon} /></span>
+                <h3 data-i18n={`services.s${n}.name`}>{t[`services.s${n}.name`]}</h3>
+                <p data-i18n={`services.s${n}.desc`}>{t[`services.s${n}.desc`]}</p>
+              </article>
+            );
+          })
+        }
+      </div>
+      <div class="center-link">
+        <a href="/services/" class="btn btn-outline" data-i18n="services.more">{t['services.more']}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why choose us -->
+  <section class="section section-alt">
+    <div class="container split">
+      <div class="split-img reveal">
+        <img src="/images/clinic.jpg" alt="Inside Smile Avenue dental clinic" loading="lazy" />
+      </div>
+      <div>
+        <p class="eyebrow" data-i18n="services.eyebrow">{t['services.eyebrow']}</p>
+        <h2 class="title" data-i18n="why.title">{t['why.title']}</h2>
+        <div style="margin-top: 28px;">
+          {
+            whyIcons.map((icon, idx) => {
+              const n = idx + 1;
+              return (
+                <div class="why-item">
+                  <span class="icon"><Icon name={icon} size={22} /></span>
+                  <div>
+                    <h3 data-i18n={`why.s${n}.title`}>{t[`why.s${n}.title`]}</h3>
+                    <p data-i18n={`why.s${n}.desc`}>{t[`why.s${n}.desc`]}</p>
+                  </div>
+                </div>
+              );
+            })
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow" data-i18n="testi.eyebrow">{t['testi.eyebrow']}</p>
+        <h2 class="title" data-i18n="testi.title">{t['testi.title']}</h2>
+      </div>
+      <Testimonials />
+    </div>
+  </section>
+
+  <!-- Pricing preview -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow" data-i18n="price.eyebrow">{t['price.eyebrow']}</p>
+        <h2 class="title" data-i18n="price.title">{t['price.title']}</h2>
+        <p class="lead" data-i18n="price.subtitle">{t['price.subtitle']}</p>
+      </div>
+      <PricingTable rows={[1, 2, 3, 4, 7, 10]} />
+      <div class="center-link">
+        <a href="/services/" class="btn btn-outline" data-i18n="price.link">{t['price.link']}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="cta-banner reveal">
+        <h2 data-i18n="cta.title">{t['cta.title']}</h2>
+        <p data-i18n="cta.text">{t['cta.text']}</p>
+        <a href="/contact/" class="btn btn-gold" data-i18n="cta.button">{t['cta.button']}</a>
+      </div>
+    </div>
+  </section>
+</Layout>

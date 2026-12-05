@@ -1,0 +1,13 @@
+---
+import { translations } from '../i18n/dictionary.js';
+const { eyebrow, title, subtitle } = Astro.props;
+const t = translations.en;
+---
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow" data-i18n={eyebrow}>{t[eyebrow]}</p>
+    <h1 data-i18n={title} set:html={t[title]} />
+    <p class="lead" data-i18n={subtitle}>{t[subtitle]}</p>
+  </div>
+</section>

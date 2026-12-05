@@ -1,0 +1,57 @@
+---
+import Icon from './Icon.astro';
+import { SITE } from '../data/site.js';
+import { translations } from '../i18n/dictionary.js';
+const t = translations.en;
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <span class="brand-mark"><Icon name="tooth" size={22} /></span>
+          <span class="brand-text">
+            <span class="brand-name">{SITE.brand}</span>
+            <span class="brand-sub">{SITE.brandSub}</span>
+          </span>
+        </div>
+        <p data-i18n="footer.about">{t['footer.about']}</p>
+      </div>
+
+      <div>
+        <h4 data-i18n="footer.links">{t['footer.links']}</h4>
+        <ul>
+          <li><a href="/" data-i18n="nav.home">{t['nav.home']}</a></li>
+          <li><a href="/about/" data-i18n="nav.about">{t['nav.about']}</a></li>
+          <li><a href="/services/" data-i18n="nav.services">{t['nav.services']}</a></li>
+          <li><a href="/gallery/" data-i18n="nav.gallery">{t['nav.gallery']}</a></li>
+          <li><a href="/contact/" data-i18n="nav.contact">{t['nav.contact']}</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 data-i18n="footer.contact">{t['footer.contact']}</h4>
+        <ul>
+          <li>{SITE.address}</li>
+          <li><a href={SITE.phoneHref}>{SITE.phone}</a></li>
+          <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 data-i18n="footer.hours">{t['footer.hours']}</h4>
+        <ul>
+          <li><span data-i18n="hours.d1">{t['hours.d1']}</span>: <span data-i18n="hours.t1">{t['hours.t1']}</span></li>
+          <li><span data-i18n="hours.d2">{t['hours.d2']}</span>: <span data-i18n="hours.t2">{t['hours.t2']}</span></li>
+          <li><span data-i18n="hours.closed">{t['hours.closed']}</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {new Date().getFullYear()} {SITE.name}. <span data-i18n="footer.rights">{t['footer.rights']}</span></span>
+      <span>Dhanmondi, Dhaka · Bangladesh</span>
+    </div>
+  </div>
+</footer>

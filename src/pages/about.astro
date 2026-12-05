@@ -1,0 +1,59 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import { translations } from '../i18n/dictionary.js';
+const t = translations.en;
+---
+
+<Layout
+  title="About — Smile Avenue Dental Care"
+  description="Meet the doctors behind Smile Avenue Dental Care, Dhaka's premium dental studio in Dhanmondi."
+>
+  <PageHero eyebrow="about.eyebrow" title="about.title" subtitle="about.intro" />
+
+  <section class="section">
+    <div class="container split">
+      <div class="split-img reveal">
+        <img src="/images/about.jpg" alt="Dentist consulting a patient at Smile Avenue" loading="lazy" />
+      </div>
+      <div>
+        <h2 class="title" data-i18n="about.title">{t['about.title']}</h2>
+        <p class="lead" data-i18n="about.p1">{t['about.p1']}</p>
+        <p class="lead" data-i18n="about.p2">{t['about.p2']}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="grid-2">
+        <article class="card doctor-card reveal">
+          <img src="/images/doctor1.jpg" alt={t['about.doctor1.name']} loading="lazy" />
+          <div class="body">
+            <h3 data-i18n="about.doctor1.name">{t['about.doctor1.name']}</h3>
+            <p class="role" data-i18n="about.doctor1.role">{t['about.doctor1.role']}</p>
+            <p class="bio" data-i18n="about.doctor1.bio">{t['about.doctor1.bio']}</p>
+          </div>
+        </article>
+        <article class="card doctor-card reveal">
+          <img src="/images/doctor2.jpg" alt={t['about.doctor2.name']} loading="lazy" />
+          <div class="body">
+            <h3 data-i18n="about.doctor2.name">{t['about.doctor2.name']}</h3>
+            <p class="role" data-i18n="about.doctor2.role">{t['about.doctor2.role']}</p>
+            <p class="bio" data-i18n="about.doctor2.bio">{t['about.doctor2.bio']}</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="card reveal" style="margin-top: 24px;">
+        <h3 data-i18n="about.cred.title" style="margin-bottom: 8px;">{t['about.cred.title']}</h3>
+        <ul class="cred-list">
+          <li><span class="check">✓</span><span data-i18n="about.cred.c1">{t['about.cred.c1']}</span></li>
+          <li><span class="check">✓</span><span data-i18n="about.cred.c2">{t['about.cred.c2']}</span></li>
+          <li><span class="check">✓</span><span data-i18n="about.cred.c3">{t['about.cred.c3']}</span></li>
+          <li><span class="check">✓</span><span data-i18n="about.cred.c4">{t['about.cred.c4']}</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>

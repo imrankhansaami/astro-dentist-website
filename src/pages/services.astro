@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import PricingTable from '../components/PricingTable.astro';
+import { translations } from '../i18n/dictionary.js';
+const t = translations.en;
+
+const icons = ['tooth', 'sparkle', 'activity', 'star', 'grid', 'implant', 'crown', 'smile', 'scissors'];
+const services = icons.map((icon, idx) => ({ n: idx + 1, icon }));
+---
+
+<Layout
+  title="Services & Pricing — Smile Avenue Dental Care"
+  description="Full range of dental treatments at Smile Avenue: general dentistry, root canal, implants, braces, whitening and more — with transparent pricing."
+>
+  <PageHero eyebrow="svc.eyebrow" title="svc.title" subtitle="svc.subtitle" />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-3">
+        {
+          services.map(({ n, icon }) => (
+            <article class="card reveal">
+              <span class="icon"><Icon name={icon} /></span>
+              <h3 data-i18n={`services.s${n}.name`}>{t[`services.s${n}.name`]}</h3>
+              <p data-i18n={`services.s${n}.desc`}>{t[`services.s${n}.desc`]}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head center">
+        <p class="eyebrow" data-i18n="price.eyebrow">{t['price.eyebrow']}</p>
+        <h2 class="title" data-i18n="price.title">{t['price.title']}</h2>
+        <p class="lead" data-i18n="price.subtitle">{t['price.subtitle']}</p>
+      </div>
+      <PricingTable rows={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]} />
+      <p class="price-note" data-i18n="price.note">{t['price.note']}</p>
+    </div>
+  </section>
+</Layout>

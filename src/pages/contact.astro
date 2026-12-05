@@ -1,0 +1,145 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../data/site.js';
+import { translations } from '../i18n/dictionary.js';
+const t = translations.en;
+---
+
+<Layout
+  title="Book an Appointment — Smile Avenue Dental Care"
+  description="Book your appointment at Smile Avenue Dental Care, Dhanmondi, Dhaka. Call, WhatsApp or send the form — we confirm within 30 minutes."
+>
+  <PageHero eyebrow="contact.eyebrow" title="contact.title" subtitle="contact.subtitle" />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2" style="align-items: start;">
+        <!-- Booking form -->
+        <div class="form-card reveal">
+          <form id="booking-form" class="form-grid" novalidate>
+            <div class="field">
+              <label for="f-name" data-i18n="form.name">{t['form.name']}</label>
+              <input id="f-name" name="name" type="text" required data-i18n-ph="form.name.ph" placeholder={t['form.name.ph']} />
+            </div>
+            <div class="field">
+              <label for="f-phone" data-i18n="form.phone">{t['form.phone']}</label>
+              <input id="f-phone" name="phone" type="tel" required data-i18n-ph="form.phone.ph" placeholder={t['form.phone.ph']} />
+            </div>
+            <div class="field full">
+              <label for="f-email" data-i18n="form.email">{t['form.email']}</label>
+              <input id="f-email" name="email" type="email" data-i18n-ph="form.email.ph" placeholder={t['form.email.ph']} />
+            </div>
+            <div class="field full">
+              <label for="f-service" data-i18n="form.service">{t['form.service']}</label>
+              <select id="f-service" name="service" required>
+                <option value="" disabled selected data-i18n="form.service.ph">{t['form.service.ph']}</option>
+                {
+                  [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => (
+                    <option value={t[`services.s${n}.name`]} data-i18n={`services.s${n}.name`}>
+                      {t[`services.s${n}.name`]}
+                    </option>
+                  ))
+                }
+              </select>
+            </div>
+            <div class="field">
+              <label for="f-date" data-i18n="form.date">{t['form.date']}</label>
+              <input id="f-date" name="date" type="date" />
+            </div>
+            <div class="field">
+              <label for="f-time" data-i18n="form.time">{t['form.time']}</label>
+              <input id="f-time" name="time" type="time" />
+            </div>
+            <div class="field full">
+              <label for="f-message" data-i18n="form.message">{t['form.message']}</label>
+              <textarea id="f-message" name="message" data-i18n-ph="form.message.ph" placeholder={t['form.message.ph']}></textarea>
+            </div>
+            <div class="field full">
+              <button type="submit" class="btn btn-gold" style="width: 100%;" data-i18n="form.submit">
+                {t['form.submit']}
+              </button>
+              <p class="form-note" data-i18n="form.note">{t['form.note']}</p>
+              <p id="form-success" class="form-success" hidden data-i18n="form.success">{t['form.success']}</p>
+            </div>
+          </form>
+        </div>
+
+        <!-- Clinic info -->
+        <div class="form-card reveal">
+          <h3 data-i18n="contact.info.title" style="margin-bottom: 8px;">{t['contact.info.title']}</h3>
+          <div class="info-item">
+            <span class="icon"><Icon name="pin" size={20} /></span>
+            <div>
+              <b data-i18n="contact.address">{t['contact.address']}</b>
+              <p>{SITE.address}</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="icon"><Icon name="phone" size={20} /></span>
+            <div>
+              <b data-i18n="contact.phone">{t['contact.phone']}</b>
+              <p><a href={SITE.phoneHref}>{SITE.phone}</a></p>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="icon"><Icon name="mail" size={20} /></span>
+            <div>
+              <b data-i18n="contact.email">{t['contact.email']}</b>
+              <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="icon"><Icon name="clock" size={20} /></span>
+            <div>
+              <b data-i18n="contact.hours">{t['contact.hours']}</b>
+              <p>
+                <span data-i18n="hours.d1">{t['hours.d1']}</span> — <span data-i18n="hours.t1">{t['hours.t1']}</span><br />
+                <span data-i18n="hours.d2">{t['hours.d2']}</span> — <span data-i18n="hours.t2">{t['hours.t2']}</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map -->
+      <div class="map-wrap reveal">
+        <iframe
+          title="Smile Avenue Dental Care on Google Maps"
+          src={`https://www.google.com/maps?q=${encodeURIComponent(SITE.mapQuery)}&output=embed`}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  import { SITE } from '../data/site.js';
+
+  const form = document.getElementById('booking-form');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const fd = new FormData(form);
+    const lines = [
+      'Hello, I would like to book an appointment.',
+      `Name: ${fd.get('name')}`,
+      `Phone: ${fd.get('phone')}`,
+      fd.get('email') ? `Email: ${fd.get('email')}` : null,
+      `Service: ${fd.get('service') || '—'}`,
+      fd.get('date') ? `Preferred Date: ${fd.get('date')}` : null,
+      fd.get('time') ? `Preferred Time: ${fd.get('time')}` : null,
+      fd.get('message') ? `Note: ${fd.get('message')}` : null,
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    window.open(`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(lines)}`, '_blank');
+    const ok = document.getElementById('form-success');
+    if (ok) ok.hidden = false;
+    form.reset();
+  });
+</script>

@@ -1,0 +1,22 @@
+---
+import { translations } from '../i18n/dictionary.js';
+const t = translations.en;
+const items = [1, 2, 3, 4, 5, 6];
+---
+
+<div class="grid-3">
+  {
+    items.map((i) => (
+      <article class="testi-card reveal">
+        <div class="stars" aria-label="5 stars">★★★★★</div>
+        <p class="quote" data-i18n={`testi.t${i}.quote`}>
+          {t[`testi.t${i}.quote`]}
+        </p>
+        <div class="who">
+          <b data-i18n={`testi.t${i}.name`}>{t[`testi.t${i}.name`]}</b>
+          <span data-i18n={`testi.t${i}.role`}>{t[`testi.t${i}.role`]}</span>
+        </div>
+      </article>
+    ))
+  }
+</div>
